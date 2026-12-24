@@ -1,0 +1,18 @@
+# Maven / Java
+target/
+*.jar
+*.war
+*.class
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (future frontend ke liye)
+node_modules/
+.next/
