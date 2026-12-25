@@ -1,5 +1,5 @@
 
-https://github.com/user-attachments/assets/ac7ba3bc-85c2-462f-a28e-952e70d7da2e
+https://github.com/user-attachments/assets/95ec6705-4c63-4842-b85c-875cbfeab716
 
 # EventMesh — Distributed Event-Driven Control Plane
 
