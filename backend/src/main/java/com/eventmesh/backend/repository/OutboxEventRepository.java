@@ -17,4 +17,6 @@ public interface OutboxEventRepository extends JpaRepository<OutboxEvent, UUID> 
             FOR UPDATE SKIP LOCKED
             """, nativeQuery = true)
     List<OutboxEvent> findPendingEventsForPublish(@Param("batchSize") int batchSize);
+    long countByStatus(String status);
+
 }
