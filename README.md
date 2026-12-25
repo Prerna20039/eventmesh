@@ -1,3 +1,6 @@
+
+https://github.com/user-attachments/assets/ac7ba3bc-85c2-462f-a28e-952e70d7da2e
+
 # EventMesh — Distributed Event-Driven Control Plane
 
 EventMesh is a fault-tolerant, distributed event-driven architecture (EDA) system built with **Spring Boot**, **Apache Kafka**, **PostgreSQL**, **Redis**, and **Next.js**. It implements production backend patterns including **Idempotent Ingestion**, the **Transactional Outbox Pattern**, **Manual Kafka Offset Commits**, **Exponential Backoff Retries**, **Dead Letter Queues (DLQ)**, and **Manual Event Replay** via a real-time developer workbench.
