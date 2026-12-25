@@ -95,4 +95,35 @@ public class EventIngestionService {
             throw new IllegalArgumentException("Invalid JSON payload", e);
         }
     }
+        @Transactional
+    public EventResponse replayEvent(UUID eventId) {
+        Event event = eventRepository.findById(eventId)
+                .orElseThrow(() -> new IllegalArgumentException("Event not found: " + eventId));
+
+        OffsetDateTime now = OffsetDateTime.now();
+
+        // Remove simulated failure flag if present, so replay succeeds during testing
+        String cleanPayload = event.getPayload().replaceAll("\"simulateFailure\"\\s*:\\s*true", "\"simulateFailure\":false");
+
+        event.setPayload(cleanPayload);
+        event.setStatus("REPLAYED");
+        event.setUpdatedAt(now);
+        eventRepository.save(event);
+
+        OutboxEvent outbox = OutboxEvent.builder()
+                .outboxId(UUID.randomUUID())
+                .eventId(event.getEventId())
+                .topic(event.getTopic())
+                .partitionKey(event.getEventId().toString())
+                .payload(cleanPayload)
+                .status("PENDING")
+                .retryCount(0)
+                .createdAt(now)
+                .build();
+
+        outboxEventRepository.save(outbox);
+
+        return new EventResponse(event.getEventId(), "REPLAYED", "Event queued for replay via Outbox");
+    }
+
 }
